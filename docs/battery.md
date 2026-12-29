@@ -15,7 +15,7 @@ These rules apply to each watch face in this workspace.
 | Get data by subscription, not by a read at each update. | [Complications](https://developer.garmin.com/connect-iq/core-topics/complications/) |
 | Use the system fonts that scale. The face then stores no font images. | [Graphics](https://developer.garmin.com/connect-iq/core-topics/graphics/) |
 
-This workspace adds two rules. Load fonts and read the configuration outside `onUpdate()`. Request only the `ComplicationSubscriber` permission.
+This workspace adds two rules. Load fonts and read the configuration outside `onUpdate()`. Request only the permissions that the face needs. Each face needs `ComplicationSubscriber`. `Horizon` also needs `UserProfile`, to read the distance of the last run.
 
 ## Measured values for Starter
 
