@@ -1,0 +1,26 @@
+<drawables xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd">
+    <bitmap id="LauncherIcon" filename="launcher_icon.png"/>
+    <!-- White icons. The face gives them a color with :tintColor, which does not work with a palette. Only the PNG format keeps their soft edges. -->
+    <bitmap id="HeartRate" filename="icons/heart_rate.svg" dithering="none" automaticPalette="false" packingFormat="png"/>
+    <bitmap id="BodyBattery" filename="icons/body_battery.svg" dithering="none" automaticPalette="false" packingFormat="png"/>
+    <bitmap id="Calories" filename="icons/calories.svg" dithering="none" automaticPalette="false" packingFormat="png"/>
+    <bitmap id="Intensity" filename="icons/intensity.svg" dithering="none" automaticPalette="false" packingFormat="png"/>
+    <bitmap id="Floors" filename="icons/floors.svg" dithering="none" automaticPalette="false" packingFormat="png"/>
+    <bitmap id="Stress" filename="icons/stress.svg" dithering="none" automaticPalette="false" packingFormat="png"/>
+    <bitmap id="Recovery" filename="icons/recovery.svg" dithering="none" automaticPalette="false" packingFormat="png"/>
+    <bitmap id="Respiration" filename="icons/respiration.svg" dithering="none" automaticPalette="false" packingFormat="png"/>
+    <bitmap id="PulseOx" filename="icons/pulse_ox.svg" dithering="none" automaticPalette="false" packingFormat="png"/>
+    <bitmap id="Notifications" filename="icons/notifications.svg" dithering="none" automaticPalette="false" packingFormat="png"/>
+    <bitmap id="Run" filename="icons/run.svg" dithering="none" automaticPalette="false" packingFormat="png"/>
+    <bitmap id="Steps" filename="icons/steps.svg" dithering="none" automaticPalette="false" packingFormat="png"/>
+    <bitmap id="Sunset" filename="icons/sunset.svg" dithering="none" automaticPalette="false" packingFormat="png"/>
+    <bitmap id="Sunrise" filename="icons/sunrise.svg" dithering="none" automaticPalette="false" packingFormat="png"/>
+    <bitmap id="WeatherClear" filename="icons/weather_clear.svg" dithering="none" automaticPalette="false" packingFormat="png"/>
+    <bitmap id="WeatherPartly" filename="icons/weather_partly.svg" dithering="none" automaticPalette="false" packingFormat="png"/>
+    <bitmap id="WeatherCloudy" filename="icons/weather_cloudy.svg" dithering="none" automaticPalette="false" packingFormat="png"/>
+    <bitmap id="WeatherRain" filename="icons/weather_rain.svg" dithering="none" automaticPalette="false" packingFormat="png"/>
+    <bitmap id="WeatherSnow" filename="icons/weather_snow.svg" dithering="none" automaticPalette="false" packingFormat="png"/>
+    <bitmap id="WeatherStorm" filename="icons/weather_storm.svg" dithering="none" automaticPalette="false" packingFormat="png"/>
+    <bitmap id="WeatherFog" filename="icons/weather_fog.svg" dithering="none" automaticPalette="false" packingFormat="png"/>
+    <bitmap id="WeatherWind" filename="icons/weather_wind.svg" dithering="none" automaticPalette="false" packingFormat="png"/>
+</drawables>

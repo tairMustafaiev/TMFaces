@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<iq:manifest version="3" xmlns:iq="http://www.garmin.com/xml/connectiq">
+    <iq:barrel id="2c5ad32f-4e55-4fc2-81ce-37b16b9a3cc0" module="FaceKit" version="0.1.0" minApiLevel="5.1.0">
+        <iq:products>
+            <iq:product id="fenix8pro47mm"/>
+        </iq:products>
+        <iq:permissions>
+            <iq:uses-permission id="ComplicationSubscriber"/>
+        </iq:permissions>
+        <iq:languages>
+            <iq:language>eng</iq:language>
+        </iq:languages>
+        <iq:barrels/>
+        <iq:annotations>
+            <iq:annotation>BurnIn</iq:annotation>
+            <iq:annotation>FaceFonts</iq:annotation>
+            <iq:annotation>FaceSettings</iq:annotation>
+            <iq:annotation>FieldData</iq:annotation>
+            <iq:annotation>FieldFormat</iq:annotation>
+        </iq:annotations>
+    </iq:barrel>
+</iq:manifest>

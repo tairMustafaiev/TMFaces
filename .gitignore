@@ -1,0 +1,12 @@
+# Build output
+build/
+*.prg
+*.iq
+*.barrel
+
+# Signing keys
+*.der
+*.pem
+
+# macOS
+.DS_Store

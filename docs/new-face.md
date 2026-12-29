@@ -1,0 +1,28 @@
+# Add a new watch face
+
+Each face is one directory in `faces/`. The `Makefile` finds a new face without a change. These steps use the name `MyFace` as an example.
+
+1. Copy the Starter face: `cp -R faces/Starter faces/MyFace`.
+2. Make a new application ID: `uuidgen | tr 'A-Z' 'a-z'`.
+3. In `faces/MyFace/manifest.xml`, replace the value of `id` in `iq:application` with the new ID.
+4. In `faces/MyFace/resources/strings/strings.xml`, change `AppName` to the name of the new face.
+5. Build the face: `make build FACE=MyFace`.
+
+If two faces have the same application ID, the watch cannot install them together.
+
+## Change the design
+
+- `source/StarterView.mc` contains the drawing code, the positions, and the font names.
+- `defaults()` in the same file contains the default data types and the default accent color. The library supplies no default values.
+- `resources/watchface-config.xml` contains the options of the native editor. A style ID in this file is an index in `STYLE_FONTS`.
+- `resources/drawables/launcher_icon.png` is the icon, with 65 x 65 pixels.
+
+Obey the drawing rules in [battery.md](battery.md).
+
+## Change the shared library
+
+The library is in `barrels/FaceKit/`. All faces use it, so build and test each face after a change.
+
+If you add a module, add its annotation in two places. The first place is `barrels/FaceKit/manifest.xml`. The second place is the `base.FaceKit.annotations` line in the `monkey.jungle` file of each face. Without the second entry, the compiler does not find the module.
+
+Run one build at a time, because parallel builds of the library can fail.

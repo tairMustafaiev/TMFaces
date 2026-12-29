@@ -1,0 +1,16 @@
+<resources xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd">
+    <watchface-config>
+        <styles>
+            <!-- The view selects the font from the style id: 0 BionicMedium, 1 RobotoCondensedBold, 2 PridiRegular. -->
+            <style id="0" label="@Strings.StyleBionic" default="true"/>
+            <style id="1" label="@Strings.StyleCondensed"/>
+            <style id="2" label="@Strings.StylePridi"/>
+        </styles>
+        <data>
+            <complication id="1" allowAny="true"/>
+            <complication id="2" allowAny="true"/>
+        </data>
+        <dataColors allowAny="true"/>
+        <accentColors allowAny="true"/>
+    </watchface-config>
+</resources>

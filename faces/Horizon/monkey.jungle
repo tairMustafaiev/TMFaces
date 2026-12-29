@@ -1,0 +1,9 @@
+project.manifest = manifest.xml
+project.typecheck = strict
+
+base.sourcePath = source;tests
+base.resourcePath = resources
+base.barrelPath = ../../barrels/FaceKit/monkey.jungle
+
+# Without this line, the compiler leaves out the annotated modules of the library.
+base.FaceKit.annotations = BurnIn;FieldFormat;FaceFonts;FaceSettings;FieldData

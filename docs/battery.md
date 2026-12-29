@@ -1,0 +1,57 @@
+# Battery and display rules
+
+These rules apply to each watch face in this workspace.
+
+## Rules
+
+| Rule | Garmin source |
+| --- | --- |
+| Draw only when the system calls `onUpdate()`. This is each second for approximately ten seconds after a gesture, and then one time each minute. | [WatchFace](https://developer.garmin.com/connect-iq/api-docs/Toybox/WatchUi/WatchFace.html) |
+| Do not start timers or animations. They are not available in low-power mode. | [WatchFace](https://developer.garmin.com/connect-iq/api-docs/Toybox/WatchUi/WatchFace.html) |
+| Do not use partial updates. They are not permitted on AMOLED displays. | [AMOLED guide](https://developer.garmin.com/connect-iq/connect-iq-faq/how-do-i-make-a-watch-face-for-amoled-products/) |
+| Use a black background. A black pixel uses no power. | [AMOLED guide](https://developer.garmin.com/connect-iq/connect-iq-faq/how-do-i-make-a-watch-face-for-amoled-products/) |
+| In low-power mode, light less than 10% of the pixels, and keep no pixel lit for more than three updates. | [DeviceSettings](https://developer.garmin.com/connect-iq/api-docs/Toybox/System/DeviceSettings.html) |
+| In low-power mode, use light gray and a thin font. Move static elements by a maximum of four pixels each minute. | [Watch face guidelines](https://developer.garmin.com/connect-iq/user-experience-guidelines/watch-faces/) |
+| Get data by subscription, not by a read at each update. | [Complications](https://developer.garmin.com/connect-iq/core-topics/complications/) |
+| Use the system fonts that scale. The face then stores no font images. | [Graphics](https://developer.garmin.com/connect-iq/core-topics/graphics/) |
+
+This workspace adds two rules. Load fonts and read the configuration outside `onUpdate()`. Request only the `ComplicationSubscriber` permission.
+
+## Measured values for Starter
+
+These values are from December 29, 2026, with SDK 9.3.1 and the `fenix8pro47mm` device files.
+
+| Measurement | Value | Method |
+| --- | --- | --- |
+| 24-hour burn-in simulation | No burn-in detected | Screen Heat Map window of the simulator |
+| Peak luminance in low-power mode | 0.71%, with a limit of 10% | Screen Heat Map window of the simulator |
+| Most lit pixels in low-power mode | 1.3% | Calculation for all 1,440 minutes, with the Garmin font file |
+| Longest time that a pixel stays lit | 1 minute | Same calculation |
+| Same time without the line mask | 241 minutes | Same calculation |
+| Peak memory | 18.7 kB of 123.8 kB | Active Memory window of the simulator |
+| Difference in memory between the three styles | Less than 100 bytes | Samples in a measurement copy of the face |
+| New resources in the last `onUpdate()` | 0 | Active Memory window of the simulator |
+| Drawing time, active display | 4 to 6 ms | Average of 20 drawings in the simulator |
+| Drawing time, low-power mode | 1.8 ms | Average of 20 drawings in the simulator |
+
+The first drawing after the start took 9 ms on average. The drawing times come from a Mac, and the watch is slower. Use them only to compare two versions of a face.
+
+`onUpdate()` loads no fonts and does not read the editor configuration. It reads the 12-hour or 24-hour setting of the watch one time each minute.
+
+## Measured values for Horizon
+
+These values are from December 29, 2026, with SDK 9.3.1 and the `fenix8pro47mm` device files.
+
+| Measurement | Value | Method |
+| --- | --- | --- |
+| 24-hour burn-in simulation | No burn-in detected | Screen Heat Map window of the simulator |
+| Peak luminance in low-power mode | 1.73%, with a limit of 10% | Screen Heat Map window of the simulator |
+| Most lit pixels in low-power mode | 4.0% | Calculation for all 1,440 minutes, with the Garmin font file |
+| Longest time that a pixel stays lit | 1 minute | Same calculation |
+| Peak memory | 38.8 kB of 123.8 kB | Active Memory window of the simulator |
+| New resources in the last `onUpdate()` | 0 | Active Memory window of the simulator |
+| Drawing time, active display | 11 to 14 ms | Average of 10 drawings for each font style in the simulator |
+| Drawing time, new background image | 22 to 30 ms | Average of 3 drawings for each font style in the simulator |
+| Drawing time, low-power mode | 6 ms | Average of 10 drawings in the simulator |
+
+The background image contains the arcs, the time section, the time, the date, the sun event, the weather, and the last run. The face draws it again when the minute changes, when the step arc grows by 0.5%, or after an edit. At each other update, the face copies the image and draws only the values that change.
