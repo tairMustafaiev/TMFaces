@@ -28,7 +28,9 @@ openssl pkcs8 -topk8 -inform PEM -outform DER -nocrypt \
 
 If you lose the key, you cannot update an app that you published with it. Keep a backup in a safe place.
 
-To use a different key file, set the `CIQ_DEVELOPER_KEY` variable. The file `.vscode/settings.json` contains the key path for VS Code, so change it there also.
+To use a different key file, set the `CIQ_DEVELOPER_KEY` variable.
+
+To build in VS Code, set `monkeyC.developerKeyPath` in your user settings to the full path of the key. Do not put the path in `.vscode/settings.json`, because that file is in the repository.
 
 ## Examine the result
 
