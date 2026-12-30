@@ -14,6 +14,8 @@ class ValueDrawable extends WatchUi.Drawable {
     var iconColor as Number = Graphics.COLOR_WHITE;
     var textColor as Number = Graphics.COLOR_WHITE;
 
+    private var _width as Number;
+    private var _halfHeight as Number;
     private var _centered as Boolean;
     private var _text as String = "";
     private var _unit as String = "";
@@ -22,9 +24,19 @@ class ValueDrawable extends WatchUi.Drawable {
     private var _unitFont as TextFont?;
     private var _textWidth as Number = -1;
 
+    //! The position and the width are values of the design.
     //! @param x The center of the value, or its left edge
-    function initialize(x as Number, centerY as Number, w as Number, centered as Boolean) {
-        Drawable.initialize({:locX => centered ? x - w / 2 : x, :locY => centerY - 21, :width => w, :height => 42});
+    //! @param displayWidth The width of the display in pixels
+    function initialize(x as Number, centerY as Number, w as Number, centered as Boolean, displayWidth as Number) {
+        var halfHeight = Layout.scale(21, displayWidth);
+        Drawable.initialize({
+            :locX => Layout.scale(centered ? x - w / 2 : x, displayWidth),
+            :locY => Layout.scale(centerY, displayWidth) - halfHeight,
+            :width => Layout.scale(w, displayWidth),
+            :height => 2 * halfHeight
+        });
+        _width = displayWidth;
+        _halfHeight = halfHeight;
         _centered = centered;
     }
 
@@ -86,9 +98,10 @@ class ValueDrawable extends WatchUi.Drawable {
         var hasUnit = unit.length() > 0;
         var iconSize = icon != null ? icon.getWidth() : 0;
         var x = locX.toNumber();
-        var centerY = locY.toNumber() + 21;
+        var centerY = locY.toNumber() + _halfHeight;
+        var iconGap = Layout.scale(ICON_GAP, _width);
         if (_centered) {
-            var total = iconSize + ICON_GAP + _textWidth;
+            var total = iconSize + iconGap + _textWidth;
             if (hasUnit) {
                 total += UNIT_GAP + dc.getTextWidthInPixels(unit, unitFont.font);
             }
@@ -97,13 +110,13 @@ class ValueDrawable extends WatchUi.Drawable {
         if (icon != null) {
             dc.drawBitmap2(x, centerY - iconSize / 2, icon, {:tintColor => iconColor});
         }
-        x += iconSize + ICON_GAP;
+        x += iconSize + iconGap;
         dc.setColor(textColor, Graphics.COLOR_TRANSPARENT);
         font.draw(dc, x, centerY, _text, Graphics.TEXT_JUSTIFY_LEFT);
         if (hasUnit) {
             dc.setColor(Theme.UNIT, Graphics.COLOR_TRANSPARENT);
             // The unit stands on the same line as the digits
-            unitFont.draw(dc, x + _textWidth + UNIT_GAP, centerY + 4, unit, Graphics.TEXT_JUSTIFY_LEFT);
+            unitFont.draw(dc, x + _textWidth + UNIT_GAP, centerY + Layout.scale(4, _width), unit, Graphics.TEXT_JUSTIFY_LEFT);
         }
     }
 }

@@ -9,7 +9,7 @@ These steps prepare a Mac to build the watch faces. Do them one time.
 3. Open `/Applications/SdkManager.app`.
 4. Accept the Garmin license agreement and sign in with your Garmin account.
 5. Download SDK 9.3.1 and make it the current SDK.
-6. In the Devices tab, download the files for the fēnix 8 Pro 47mm.
+6. In the Devices tab, download the files for each watch model of the face. To see the device IDs, run `make help FACE=Horizon`.
 7. Install the `garmin.monkey-c` extension in VS Code. VS Code offers it when you open this directory.
 
 ## Make a developer key
@@ -34,7 +34,7 @@ To build in VS Code, set `monkeyC.developerKeyPath` in your user settings to the
 
 ## Examine the result
 
-Run `make doctor`. The command shows `OK` for each tool, or it shows the corrective action.
+Run `make doctor FACE=Horizon`. The command shows `OK` for each tool, or it shows the corrective action.
 
 If the compiler does not operate with your default Java, set `JAVA_HOME` to a different Java installation.
 

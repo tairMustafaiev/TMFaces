@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Garmin watch faces in Monkey C for one device, the fēnix 8 Pro 47 mm AMOLED (`fenix8pro47mm`, 454 x 454 round, SDK 9.3.1). Battery life has priority over all other goals. `faces/Horizon` is in the Connect IQ Store with the name "Digital Horizon".
+Garmin watch faces in Monkey C for round AMOLED watches with 390 to 466 pixels and the native watch face editor (SDK 9.3.1). The main device is the fēnix 8 Pro 47 mm (`fenix8pro47mm`), and it is the only one with a test on real hardware. `Horizon` supports 22 device IDs, and `Starter` supports only the main device. Battery life has priority over all other goals. `faces/Horizon` is in the Connect IQ Store with the name "Digital Horizon".
 
 ## Commands
 
@@ -15,14 +15,18 @@ make run FACE=Horizon     # show in the simulator, stays in the foreground
 make test FACE=Horizon    # tests of the face and of FaceKit, in the simulator
 make device FACE=Horizon  # release .prg for a USB copy to the watch
 make store FACE=Horizon   # .iq package for the Connect IQ Store
+make build-all FACE=Horizon                # each device in the manifest, one after the other
+make test FACE=Horizon DEVICE=venu445mm    # DEVICE also works with build, run, and device
 ```
+
+The manifest of the face contains the permitted device IDs. Each ID must also be in `barrels/FaceKit/manifest.xml`. The build files have the name `<face>-<device>`.
 
 To run one test, build with `make test` first, and then start the test by its function name. Tests of the library need the prefix `FaceKit.`:
 
 ```sh
 SDK="$(cat ~/Library/Application\ Support/Garmin/ConnectIQ/current-sdk.cfg)"
-"$SDK/bin/monkeydo" build/test/Horizon.prg fenix8pro47mm -t weatherConditionsHaveAnIcon
-"$SDK/bin/monkeydo" build/test/Horizon.prg fenix8pro47mm -t FaceKit.fieldTypeTable
+"$SDK/bin/monkeydo" build/test/Horizon-fenix8pro47mm.prg fenix8pro47mm -t weatherConditionsHaveAnIcon
+"$SDK/bin/monkeydo" build/test/Horizon-fenix8pro47mm.prg fenix8pro47mm -t FaceKit.fieldTypeTable
 ```
 
 - There is no separate lint step. The compiler uses the strict type check and shows warnings (`-w`). Keep the build free of warnings.
@@ -47,12 +51,18 @@ A new library module needs its annotation in `barrels/FaceKit/manifest.xml` and 
 
 There is no settings menu. `resources/watchface-config.xml` declares the styles, colors, and data types, and the code must agree with it:
 
-- A style ID is an index in the style list of the view (`_styles` in `HorizonView`).
+- A style ID is an ID in the `Styles` module of `Horizon`, and an index in `STYLE_FONTS` of `Starter`.
 - Field IDs start at 1, and array indexes start at 0.
 - In `Horizon`, the accent color identifies the theme in `Theme.resolve()`.
 - Each data type needs an icon in `Icons.forType()`.
 
 The system starts the app again for the editor with `launchedFromWatchFaceSettingsEditor`. Then `*EditDelegate` sends each edit to `applyEdit()` and gives the drawable of a field to the editor through `selectField()`. The editor can draw that object before the next `onUpdate()`, so `ValueDrawable.setType()` changes the icon and the unit together.
+
+### Watch models in Horizon
+
+All constants in `HorizonView` and `ValueDrawable` are pixels of a display with 454 x 454 pixels. `Layout.scale()` changes them to the pixels of the watch, and `px()` is the short form in the view. Do not draw with a constant directly. The icons in `drawables.xml` have a size in percent of the display width.
+
+Seven models have no complete Bionic Bold font. In `monkey.jungle`, each of them has two lines. One line adds `resources-no-bionic` with its own `watchface-config.xml`, and the other line selects the default style through the `(:noBionic)` annotation. If you change a data type or a color, change both configuration files. `make build-all` compares them.
 
 ### Drawing in Horizon
 
@@ -64,8 +74,10 @@ The active path copies a `BufferedBitmap` layer and then draws only the seconds,
 
 `docs/battery.md` contains the drawing rules with their Garmin sources, and the measured values. The most important rules: no timers, no partial updates, a black background, and no font loads or configuration reads in `onUpdate()`.
 
+- A successful build does not prove that a model works. The Forerunner 70 compiles but has no `Dc.setFill()`, so the face stops. The test `faceDrawsWithoutAnError` finds such a model.
 - `Dc.drawArc()` draws full degrees only, and equal start and end angles give a full circle.
-- A Garmin font size is the line height, not the digit height. `Style` contains the ratio for each font, and `TextFont` converts it.
+- A Garmin font size is the line height, not the digit height. `Style` contains the fonts of a style with the ratio for each font, and `TextFont` uses the first font that the watch has.
+- To add a directory for one model in `monkey.jungle`, start with `$(<device>.resourcePath)`. With `$(base.resourcePath)`, the build does not use `resources-round-390x390` and `resources-round-416x416`.
 - Icons need `automaticPalette="false"` for `tintColor`, and `packingFormat="png"` for soft edges.
 - `COMPLICATION_TYPE_CALORIES` contains only the active calories. `Horizon` shows the total from `ActivityMonitor`.
 - Keep the application ID in `faces/Horizon/manifest.xml` and the developer key. Without them, a store update is not possible.

@@ -1,6 +1,7 @@
 import Toybox.Complications;
 import Toybox.Graphics;
 import Toybox.Lang;
+import Toybox.System;
 import Toybox.Test;
 import Toybox.WatchUi;
 import Toybox.Weather;
@@ -53,6 +54,20 @@ function iconsAcceptAColor(logger as Test.Logger) as Boolean {
     for (var i = 0; i < ids.size(); i++) {
         // An icon with a palette throws an exception here
         buffer.getDc().drawBitmap2(0, 0, WatchUi.loadResource(ids[i]) as Graphics.BitmapType, {:tintColor => Theme.HEART});
+    }
+    return true;
+}
+
+(:test)
+function iconSizesFollowTheDisplay(logger as Test.Logger) as Boolean {
+    var width = System.getDeviceSettings().screenWidth;
+    var icons = [Rez.Drawables.HeartRate, Rez.Drawables.Stress, Rez.Drawables.WeatherRain, Rez.Drawables.Sunset, Rez.Drawables.Steps]
+        as Array<ResourceId>;
+    var sizes = [30, 30, 32, 33, 36] as Array<Number>;
+    for (var i = 0; i < icons.size(); i++) {
+        var icon = WatchUi.loadResource(icons[i]) as Graphics.BitmapType;
+        Test.assertEqualMessage(Layout.scale(sizes[i], width), icon.getWidth(), "icon " + i);
+        Test.assertEqual(icon.getWidth(), icon.getHeight());
     }
     return true;
 }
