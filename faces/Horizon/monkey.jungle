@@ -7,3 +7,22 @@ base.barrelPath = ../../barrels/FaceKit/monkey.jungle
 
 # Without this line, the compiler leaves out the annotated modules of the library.
 base.FaceKit.annotations = BurnIn;FieldFormat;FaceFonts;FaceSettings;FieldData
+
+# Styles.DEFAULT_ID has one value for each group of watches.
+base.excludeAnnotations = noBionic
+
+# These watches do not have a complete Bionic Bold font, so their editor does not offer it.
+approachs7243mm.resourcePath = $(approachs7243mm.resourcePath);resources-no-bionic
+approachs7243mm.excludeAnnotations = bionic
+approachs7247mm.resourcePath = $(approachs7247mm.resourcePath);resources-no-bionic
+approachs7247mm.excludeAnnotations = bionic
+fr170.resourcePath = $(fr170.resourcePath);resources-no-bionic
+fr170.excludeAnnotations = bionic
+fr170m.resourcePath = $(fr170m.resourcePath);resources-no-bionic
+fr170m.excludeAnnotations = bionic
+fr57042mm.resourcePath = $(fr57042mm.resourcePath);resources-no-bionic
+fr57042mm.excludeAnnotations = bionic
+fr57047mm.resourcePath = $(fr57047mm.resourcePath);resources-no-bionic
+fr57047mm.excludeAnnotations = bionic
+fr970.resourcePath = $(fr970.resourcePath);resources-no-bionic
+fr970.excludeAnnotations = bionic

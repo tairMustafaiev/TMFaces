@@ -9,11 +9,11 @@ import Toybox.Time;
 import Toybox.Time.Gregorian;
 import Toybox.WatchUi;
 
-//! Draws the Horizon design. All positions are for a display of 454 x 454 pixels.
+//! Draws the Horizon design. All constants are for a display of 454 x 454 pixels, and px()
+//! changes them to the pixels of the watch.
 //! Fonts, icons, and settings change in onLayout(), onShow(), and applyEdit().
 class HorizonView extends WatchUi.WatchFace {
 
-    private const CENTER = 227;
     private const SECTION_TOP = 152;
     private const SECTION_BOTTOM = 302;
     private const RIGHT_EDGE = 420;
@@ -26,9 +26,8 @@ class HorizonView extends WatchUi.WatchFace {
 
     private const LINE_X = 166;
     private const LINE_Y = 286;
-    private const LINE_WIDTH = 254;
+    private const LINE_HEIGHT = 8;
 
-    private const ARC_RADIUS = 221;
     private const ARC_WIDTH = 14;
     //! The angle between the vertical and the point where an arc goes under the time section
     private const ARC_END = 70.2f;
@@ -43,13 +42,13 @@ class HorizonView extends WatchUi.WatchFace {
 
     private const LOW_POWER_COLOR = 0xAAAAAA;
 
-    // The index is the style ID in watchface-config.xml.
-    private var _styles as Array<Style> = [
-        new Style("BionicBold", 0.502f),
-        new Style("RobotoCondensedBold", 0.61f),
-        new Style("RobotoMedium", 0.61f),
-        new Style("PridiRegular", 0.426f)
-    ] as Array<Style>;
+    // Sizes in pixels of the watch
+    private var _width as Number;
+    private var _center as Number;
+    private var _arcWidth as Number;
+    private var _arcRadius as Number;
+    private var _rightEdge as Number;
+    private var _secondY as Number;
 
     private var _editing as Boolean;
     private var _settings as FaceKit.FaceSettings.Settings;
@@ -95,20 +94,27 @@ class HorizonView extends WatchUi.WatchFace {
 
     function initialize(editing as Boolean, configId as WatchFaceConfig.Id?) {
         WatchFace.initialize();
+        _width = System.getDeviceSettings().screenWidth;
+        _center = _width / 2;
+        _arcWidth = Layout.scale(ARC_WIDTH, _width);
+        // The arcs pass the edge of the display by one pixel
+        _arcRadius = _center + 1 - _arcWidth / 2;
+        _rightEdge = Layout.scale(RIGHT_EDGE, _width);
+        _secondY = Layout.scale(174, _width);
         _editing = editing;
         _settings = FaceKit.FaceSettings.load(configId, defaults());
         _data = new FaceKit.FieldData.Store(_settings.fields);
         _colors = Theme.resolve(_settings.accentColor, _battery);
         _fields = [
-            new ValueDrawable(30, 179, 118, false),
-            new ValueDrawable(30, 223, 118, false),
-            new ValueDrawable(142, 334, 156, true),
-            new ValueDrawable(312, 334, 156, true)
+            new ValueDrawable(30, 179, 118, false, _width),
+            new ValueDrawable(30, 223, 118, false, _width),
+            new ValueDrawable(142, 334, 156, true, _width),
+            new ValueDrawable(312, 334, 156, true, _width)
         ] as Array<ValueDrawable>;
-        _run = new ValueDrawable(30, 267, 118, false);
-        _sun = new ValueDrawable(CENTER, 66, 200, true);
-        _weather = new ValueDrawable(142, 121, 156, true);
-        _steps = new ValueDrawable(CENTER, 388, 200, true);
+        _run = new ValueDrawable(30, 267, 118, false, _width);
+        _sun = new ValueDrawable(227, 66, 200, true, _width);
+        _weather = new ValueDrawable(142, 121, 156, true, _width);
+        _steps = new ValueDrawable(227, 388, 200, true, _width);
     }
 
     function onLayout(dc as Dc) as Void {
@@ -120,9 +126,9 @@ class HorizonView extends WatchUi.WatchFace {
         _run.icon = loadIcon(Rez.Drawables.Run);
         _steps.icon = loadIcon(Rez.Drawables.Steps);
 
-        var thin = new Style("RobotoCondensedRegular", 0.61f);
-        _lowTimeFont = new TextFont(thin, 100, Graphics.FONT_NUMBER_MILD);
-        _lowDateFont = new TextFont(thin, 23, Graphics.FONT_XTINY);
+        var thin = Styles.lowPower();
+        _lowTimeFont = new TextFont(thin, px(100), Graphics.FONT_NUMBER_MILD);
+        _lowDateFont = new TextFont(thin, px(23), Graphics.FONT_XTINY);
         applySettings(dc);
     }
 
@@ -200,17 +206,13 @@ class HorizonView extends WatchUi.WatchFace {
 
     //! Load the fonts and icons for the current settings
     private function applySettings(dc as Dc) as Void {
-        var styleId = _settings.styleId;
-        if (styleId < 0 || styleId >= _styles.size()) {
-            styleId = 0;
-        }
-        var style = _styles[styleId];
+        var style = Styles.get(_settings.styleId);
         loadTimeFonts(dc, style);
-        _secondFont = new TextFont(style, 18, Graphics.FONT_XTINY);
-        var valueFont = new TextFont(style, 23, Graphics.FONT_TINY);
-        var sunFont = new TextFont(style, 25, Graphics.FONT_SMALL);
-        var stepsFont = new TextFont(style, 28, Graphics.FONT_SMALL);
-        var unitFont = new TextFont(style, 14, Graphics.FONT_XTINY);
+        _secondFont = new TextFont(style, px(18), Graphics.FONT_XTINY);
+        var valueFont = new TextFont(style, px(23), Graphics.FONT_TINY);
+        var sunFont = new TextFont(style, px(25), Graphics.FONT_SMALL);
+        var stepsFont = new TextFont(style, px(28), Graphics.FONT_SMALL);
+        var unitFont = new TextFont(style, px(14), Graphics.FONT_XTINY);
         _dateFont = valueFont;
         for (var i = 0; i < _fields.size(); i++) {
             _fields[i].setFonts(valueFont, unitFont);
@@ -225,22 +227,30 @@ class HorizonView extends WatchUi.WatchFace {
     //! Load the hour and minute fonts, and make them smaller if the widest time does not fit
     private function loadTimeFonts(dc as Dc, style as Style) as Void {
         var scale = 1.0f;
-        var hourFont = new TextFont(style, HOUR_HEIGHT, Graphics.FONT_NUMBER_HOT);
-        var minuteFont = new TextFont(style, MINUTE_HEIGHT, Graphics.FONT_NUMBER_MEDIUM);
+        var hourHeight = px(HOUR_HEIGHT);
+        var minuteHeight = px(MINUTE_HEIGHT);
+        var timeWidth = px(TIME_WIDTH);
+        var hourFont = new TextFont(style, hourHeight, Graphics.FONT_NUMBER_HOT);
+        var minuteFont = new TextFont(style, minuteHeight, Graphics.FONT_NUMBER_MEDIUM);
         var minuteWidth = widestPair(dc, minuteFont);
         var total = widestPair(dc, hourFont) + minuteWidth;
-        if (total > TIME_WIDTH) {
-            scale = TIME_WIDTH.toFloat() / total;
-            hourFont = new TextFont(style, HOUR_HEIGHT * scale, Graphics.FONT_NUMBER_MEDIUM);
-            minuteFont = new TextFont(style, MINUTE_HEIGHT * scale, Graphics.FONT_NUMBER_MILD);
+        if (total > timeWidth) {
+            scale = timeWidth.toFloat() / total;
+            hourFont = new TextFont(style, hourHeight * scale, Graphics.FONT_NUMBER_MEDIUM);
+            minuteFont = new TextFont(style, minuteHeight * scale, Graphics.FONT_NUMBER_MILD);
             minuteWidth = widestPair(dc, minuteFont);
         }
         _hourFont = hourFont;
         _minuteFont = minuteFont;
-        _minuteX = RIGHT_EDGE - minuteWidth;
-        _hourX = _minuteX - TIME_GAP;
+        _minuteX = _rightEdge - minuteWidth;
+        _hourX = _minuteX - px(TIME_GAP);
         // The hours and the minutes stand on the same line
-        _minuteCenter = HOUR_CENTER + ((HOUR_HEIGHT - MINUTE_HEIGHT) * scale / 2).toNumber();
+        _minuteCenter = px(HOUR_CENTER) + ((hourHeight - minuteHeight) * scale / 2).toNumber();
+    }
+
+    //! Get the pixels of the watch for a value of the design
+    private function px(value as Number) as Number {
+        return Layout.scale(value, _width);
     }
 
     private function widestPair(dc as Dc, font as TextFont) as Number {
@@ -302,7 +312,7 @@ class HorizonView extends WatchUi.WatchFace {
         colorValue(_run, true);
         var dateFont = _dateFont as TextFont;
         var weekdayWidth = dc.getTextWidthInPixels(_weekday + " ", dateFont.font);
-        _dateX = 312 - (weekdayWidth + dc.getTextWidthInPixels(_day, dateFont.font)) / 2;
+        _dateX = px(312) - (weekdayWidth + dc.getTextWidthInPixels(_day, dateFont.font)) / 2;
     }
 
     private function colorValue(value as ValueDrawable, inSection as Boolean) as Void {
@@ -333,7 +343,7 @@ class HorizonView extends WatchUi.WatchFace {
         drawLayer(dc);
 
         dc.setColor(_colors.accent, Graphics.COLOR_TRANSPARENT);
-        (_secondFont as TextFont).draw(dc, RIGHT_EDGE, 174, second.format("%02d"), Graphics.TEXT_JUSTIFY_RIGHT);
+        (_secondFont as TextFont).draw(dc, _rightEdge, _secondY, second.format("%02d"), Graphics.TEXT_JUSTIFY_RIGHT);
         _steps.setText(steps != null ? steps.toString() : FaceKit.FieldFormat.NO_VALUE);
         _steps.draw(dc);
         for (var i = 0; i < _fields.size(); i++) {
@@ -368,7 +378,7 @@ class HorizonView extends WatchUi.WatchFace {
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
         dc.clear();
         dc.setAntiAlias(true);
-        dc.setPenWidth(ARC_WIDTH);
+        dc.setPenWidth(_arcWidth);
         var end = ARC_END + ARC_OVERLAP;
         // The system draws full degrees only, so the sun uses a full degree too
         var sunAngle = _dayProgress != null ? Math.round(-SUN_END + 2 * SUN_END * _dayProgress).toFloat() : -end;
@@ -382,10 +392,11 @@ class HorizonView extends WatchUi.WatchFace {
         }
 
         dc.setColor(_colors.section, _colors.section);
-        dc.fillRectangle(0, SECTION_TOP, 2 * CENTER, SECTION_BOTTOM - SECTION_TOP);
+        var sectionTop = px(SECTION_TOP);
+        dc.fillRectangle(0, sectionTop, _width, px(SECTION_BOTTOM) - sectionTop);
         dc.setColor(_colors.divider, _colors.divider);
-        dc.fillRectangle(CENTER - 1, 104, 2, 38);
-        dc.fillRectangle(CENTER - 1, 312, 2, 40);
+        dc.fillRectangle(_center - 1, px(104), 2, px(38));
+        dc.fillRectangle(_center - 1, px(312), 2, px(40));
         drawBattery(dc);
         dc.setAntiAlias(false);
 
@@ -396,56 +407,66 @@ class HorizonView extends WatchUi.WatchFace {
 
         var dateFont = _dateFont as TextFont;
         dc.setColor(_colors.accent, Graphics.COLOR_TRANSPARENT);
-        dateFont.draw(dc, _dateX, 121, _weekday, Graphics.TEXT_JUSTIFY_LEFT);
+        var dateY = px(121);
+        dateFont.draw(dc, _dateX, dateY, _weekday, Graphics.TEXT_JUSTIFY_LEFT);
         dc.setColor(_settings.dataColor, Graphics.COLOR_TRANSPARENT);
-        dateFont.draw(dc, _dateX + dc.getTextWidthInPixels(_weekday + " ", dateFont.font), 121, _day,
+        dateFont.draw(dc, _dateX + dc.getTextWidthInPixels(_weekday + " ", dateFont.font), dateY, _day,
             Graphics.TEXT_JUSTIFY_LEFT);
     }
 
     private function drawTime(dc as Dc) as Void {
         var hourFont = _hourFont as TextFont;
+        var centerY = px(HOUR_CENTER);
+        var straight = px(3);
+        var diagonal = px(2);
         // The outline: white copies around the digits, then the digits in the background color
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         for (var dx = -1; dx <= 1; dx++) {
             for (var dy = -1; dy <= 1; dy++) {
                 if (dx != 0 || dy != 0) {
-                    var distance = dx == 0 || dy == 0 ? 3 : 2;
-                    hourFont.draw(dc, _hourX + dx * distance, HOUR_CENTER + dy * distance, _hour,
+                    var distance = dx == 0 || dy == 0 ? straight : diagonal;
+                    hourFont.draw(dc, _hourX + dx * distance, centerY + dy * distance, _hour,
                         Graphics.TEXT_JUSTIFY_RIGHT);
                 }
             }
         }
         dc.setColor(_colors.section, Graphics.COLOR_TRANSPARENT);
-        hourFont.draw(dc, _hourX, HOUR_CENTER, _hour, Graphics.TEXT_JUSTIFY_RIGHT);
+        hourFont.draw(dc, _hourX, centerY, _hour, Graphics.TEXT_JUSTIFY_RIGHT);
 
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         (_minuteFont as TextFont).draw(dc, _minuteX, _minuteCenter, _minute, Graphics.TEXT_JUSTIFY_LEFT);
     }
 
     private function drawBattery(dc as Dc) as Void {
+        var x = px(LINE_X);
+        var y = px(LINE_Y);
+        var width = _rightEdge - x;
+        var height = px(LINE_HEIGHT);
         dc.setColor(_colors.lineTrack, Graphics.COLOR_TRANSPARENT);
-        dc.fillRoundedRectangle(LINE_X, LINE_Y, LINE_WIDTH, 8, 4);
-        var length = Gauge.lineLength(_battery, LINE_WIDTH);
+        dc.fillRoundedRectangle(x, y, width, height, height / 2);
+        var length = Gauge.lineLength(_battery, width);
         if (length > 0) {
             // A rounded shape cannot be shorter than its round ends
             dc.setColor(_colors.line, Graphics.COLOR_TRANSPARENT);
-            dc.fillRoundedRectangle(LINE_X, LINE_Y, length < 8 ? 8 : length, 8, 4);
+            dc.fillRoundedRectangle(x, y, length < height ? height : length, height, height / 2);
         }
     }
 
     //! Draw the sun: a round front for the bright arc, with rays around it
     private function drawSun(dc as Dc, angle as Float) as Void {
         var radians = Math.toRadians(angle);
-        var x = CENTER + ARC_RADIUS * Math.sin(radians);
-        var y = CENTER - ARC_RADIUS * Math.cos(radians);
+        var x = _center + _arcRadius * Math.sin(radians);
+        var y = _center - _arcRadius * Math.cos(radians);
         dc.setColor(dayColor(angle), Graphics.COLOR_TRANSPARENT);
-        dc.fillCircle(x, y, ARC_WIDTH / 2);
-        dc.setPenWidth(3);
+        dc.fillCircle(x, y, _arcWidth / 2);
+        dc.setPenWidth(px(3));
+        var near = px(11);
+        var far = px(17);
         for (var i = -2; i <= 2; i++) {
             var ray = Math.toRadians(angle + 150 + 30 * i);
             var dx = Math.sin(ray);
             var dy = -Math.cos(ray);
-            dc.drawLine(x + 11 * dx, y + 11 * dy, x + 17 * dx, y + 17 * dy);
+            dc.drawLine(x + near * dx, y + near * dy, x + far * dx, y + far * dy);
         }
     }
 
@@ -481,45 +502,51 @@ class HorizonView extends WatchUi.WatchFace {
         }
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
         if (top) {
-            dc.drawArc(CENTER, CENTER, ARC_RADIUS, Graphics.ARC_CLOCKWISE, 90 - start, 90 - stop);
+            dc.drawArc(_center, _center, _arcRadius, Graphics.ARC_CLOCKWISE, 90 - start, 90 - stop);
         } else {
-            dc.drawArc(CENTER, CENTER, ARC_RADIUS, Graphics.ARC_COUNTER_CLOCKWISE, 270 + start, 270 + stop);
+            dc.drawArc(_center, _center, _arcRadius, Graphics.ARC_COUNTER_CLOCKWISE, 270 + start, 270 + stop);
         }
     }
 
     //! Make the arcs darker toward the time section, with one transparent black line for each pixel row
     private function drawShadows(dc as Dc) as Void {
-        var right = 2 * CENTER - SHADOW_WIDTH;
-        for (var distance = 0; distance < SHADOW_LENGTH; distance++) {
-            var alpha = (255 * (1 - Gauge.shadow(distance.toFloat(), SHADOW_LENGTH))).toNumber();
+        var width = px(SHADOW_WIDTH);
+        var length = px(SHADOW_LENGTH);
+        var right = _width - width;
+        var sectionTop = px(SECTION_TOP);
+        var sectionBottom = px(SECTION_BOTTOM);
+        for (var distance = 0; distance < length; distance++) {
+            var alpha = (255 * (1 - Gauge.shadow(distance.toFloat(), length))).toNumber();
             dc.setFill(Graphics.createColor(alpha, 0, 0, 0));
-            var above = SECTION_TOP - 1 - distance;
-            var below = SECTION_BOTTOM + distance;
-            dc.fillRectangle(0, above, SHADOW_WIDTH, 1);
-            dc.fillRectangle(right, above, SHADOW_WIDTH, 1);
-            dc.fillRectangle(0, below, SHADOW_WIDTH, 1);
-            dc.fillRectangle(right, below, SHADOW_WIDTH, 1);
+            var above = sectionTop - 1 - distance;
+            var below = sectionBottom + distance;
+            dc.fillRectangle(0, above, width, 1);
+            dc.fillRectangle(right, above, width, 1);
+            dc.fillRectangle(0, below, width, 1);
+            dc.fillRectangle(right, below, width, 1);
         }
     }
 
     private function drawLowPower(dc as Dc) as Void {
-        var x = CENTER + _offset[0];
+        var x = _center + _offset[0];
+        var timeY = px(215);
+        var dateY = px(300);
         dc.setColor(LOW_POWER_COLOR, Graphics.COLOR_TRANSPARENT);
-        (_lowTimeFont as TextFont).draw(dc, x, 215 + _offset[1], _hour + ":" + _minute, Graphics.TEXT_JUSTIFY_CENTER);
-        (_lowDateFont as TextFont).draw(dc, x, 300 + _offset[1], _weekday + " " + _day, Graphics.TEXT_JUSTIFY_CENTER);
+        (_lowTimeFont as TextFont).draw(dc, x, timeY + _offset[1], _hour + ":" + _minute, Graphics.TEXT_JUSTIFY_CENTER);
+        (_lowDateFont as TextFont).draw(dc, x, dateY + _offset[1], _weekday + " " + _day, Graphics.TEXT_JUSTIFY_CENTER);
 
         // Cover every second pixel row, and swap the rows each minute. The offset alone does
         // not protect the display, because the strokes are wider than the movement.
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
-        maskRows(dc, 215, 50);
-        maskRows(dc, 300, 14);
+        maskRows(dc, timeY, px(50));
+        maskRows(dc, dateY, px(14));
     }
 
     private function maskRows(dc as Dc, centerY as Number, halfHeight as Number) as Void {
         var top = centerY - halfHeight - FaceKit.BurnIn.MAX_OFFSET - 2;
         var bottom = centerY + halfHeight + FaceKit.BurnIn.MAX_OFFSET + 2;
         for (var y = top + (top + _minuteOfDay) % 2; y <= bottom; y += 2) {
-            dc.fillRectangle(0, y, 2 * CENTER, 1);
+            dc.fillRectangle(0, y, _width, 1);
         }
     }
 }

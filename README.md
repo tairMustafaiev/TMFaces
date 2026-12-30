@@ -31,7 +31,7 @@ Between the two arcs, the time is large and easy to read. The line below it is y
 <img src="docs/images/lime-pridi.png" alt="Lime theme with the Pridi font" width="240" align="right">
 
 - Select one of four color themes, and any color for the data.
-- Select one of four font styles. The picture on the right shows Pridi.
+- Select one of four font styles. The picture on the right shows Pridi. The Forerunner and Approach watches have three styles, because they do not have the complete Bionic font.
 - Fill four fields with the values that matter to you: heart rate, Body Battery, calories, intensity minutes, floors, stress, recovery time, respiration rate, pulse ox, or notifications.
 - Change everything directly on the watch, in the normal watch face editor. You do not need a phone.
 
@@ -64,6 +64,12 @@ These values are always visible: time, date, steps, weather, the next sunrise or
 | D2 Mach 2, D2 Mach 2 Pro | 1.1.0 |
 | MARQ (Gen 3) | 1.1.0 |
 | Venu 4 45 mm, D2 Air X15 | 1.1.0 |
+| fēnix 8 43 mm, fēnix E | 1.2.0 |
+| fēnix 9 43 mm, fēnix 9 Pro 43 mm and 51 mm | 1.2.0 |
+| Forerunner 970, Forerunner 570 42 mm and 47 mm | 1.2.0 |
+| Forerunner 170, Forerunner 170 Music | 1.2.0 |
+| Approach S72 43 mm and 47 mm | 1.2.0 |
+| Venu 4 41 mm, vívoactive 6 | 1.2.0 |
 
 The face was tested on a real fēnix 8 Pro 47 mm. The other watches were tested only in the Garmin simulator. If the face looks wrong on your watch, or if you want a different watch, [open an issue](https://github.com/tairMustafaiev/TMFaces/issues).
 

@@ -4,7 +4,7 @@ import Toybox.Test;
 
 (:test)
 function iconAndUnitChangeTogether(logger as Test.Logger) as Boolean {
-    var value = new ValueDrawable(0, 21, 156, true);
+    var value = new ValueDrawable(0, 21, 156, true, 454);
     value.setType(Complications.COMPLICATION_TYPE_FLOORS_CLIMBED);
     value.setText("12");
     var floors = value.icon;
@@ -25,7 +25,7 @@ function iconAndUnitChangeTogether(logger as Test.Logger) as Boolean {
 
 (:test)
 function unitIsSeparateFromTheNumber(logger as Test.Logger) as Boolean {
-    var value = new ValueDrawable(0, 21, 156, true);
+    var value = new ValueDrawable(0, 21, 156, true, 454);
     value.setType(Complications.COMPLICATION_TYPE_RECOVERY_TIME);
     value.setText("18h");
     Test.assertEqual("18", value.text());

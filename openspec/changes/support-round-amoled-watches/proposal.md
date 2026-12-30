@@ -6,7 +6,7 @@
 
 ## What Changes
 
-The change adds 22 device IDs in two releases. One device ID often covers more than one watch.
+The change adds 21 device IDs in two releases. One device ID often covers more than one watch.
 
 Release 1.1.0 adds the seven models that have the same display size and the same fonts as the current watch:
 
@@ -15,12 +15,12 @@ Release 1.1.0 adds the seven models that have the same display size and the same
 - `marq3`
 - `venu445mm`
 
-Release 1.2.0 adds the fifteen models that need a layout that scales, a replacement font, or both:
+Release 1.2.0 adds the fourteen models that need a layout that scales, a replacement font, or both:
 
 - 454 x 454 pixels: `fr970`, `fr57047mm`, `approachs7247mm`
 - 466 x 466 pixels: `fenix9pro51mm`
 - 416 x 416 pixels: `fenix843mm`, `fenix943mm`, `fenix9pro43mm`, `fenixe`, `approachs7243mm`
-- 390 x 390 pixels: `fr57042mm`, `fr170`, `fr170m`, `fr70`, `venu441mm`, `vivoactive6`
+- 390 x 390 pixels: `fr57042mm`, `fr170`, `fr170m`, `venu441mm`, `vivoactive6`
 
 Other changes:
 
@@ -32,6 +32,7 @@ Other changes:
 Out of scope:
 
 - The Venu X1. Its display is rectangular, so the arcs need a different design.
+- The Forerunner 70 (`fr70`). It does not have the drawing commands `setFill()` and `setStroke()` and the PNG icon format, so the shadows and the icons need different code.
 - The solar models. They have a different display type with 240 to 280 pixels.
 - Watches without the native editor, for example the epix (Gen 2) and the Forerunner 965. They need a separate settings menu.
 - The Bounce 2. Its device files were not available for the analysis.

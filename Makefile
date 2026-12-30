@@ -20,7 +20,7 @@ DEVICES  := $(shell sed -n 's/.*<iq:product id="\([^"]*\)".*/\1/p' "faces/$(FACE
 OUTPUT   := $(FACE)-$(DEVICE)
 MONKEYC   = "$(SDK)/bin/monkeyc" -d $(DEVICE) -f $(JUNGLE) -y "$(CIQ_DEVELOPER_KEY)" -w
 
-.PHONY: help doctor face-exists device-exists build build-all run test device store simulator clean
+.PHONY: help doctor face-exists device-exists configs-agree build build-all run test device store simulator clean
 
 help:
 	@echo "make doctor               examine the toolchain"
@@ -64,9 +64,20 @@ build: device-exists
 	@mkdir -p build
 	$(MONKEYC) -o build/$(OUTPUT).prg
 
+# A face can have more than one watchface-config.xml. Only the styles and the comments can be different.
+configs-agree: face-exists
+	@rest() { grep -v -e '<!--' -e '<style id=' "$$1"; }; \
+	base="faces/$(FACE)/resources/watchface-config.xml"; fail=0; \
+	for file in faces/$(FACE)/resources-*/watchface-config.xml; do \
+	  [ -f "$$file" ] || continue; \
+	  if [ "$$(rest "$$base")" != "$$(rest "$$file")" ]; then \
+	    echo "The data types or colors in $$file are different from $$base."; fail=1; fi; \
+	done; \
+	exit $$fail
+
 # The builds run one after the other, because parallel builds of the library can fail.
 # Java writes its own warnings, so only the lines with the device ID count.
-build-all: face-exists
+build-all: configs-agree
 	@mkdir -p build/all
 	@fail=0; \
 	for id in $(DEVICES); do \

@@ -7,7 +7,7 @@ Defines the watches that `Horizon` supports, and what the user sees on each disp
 ## ADDED Requirements
 
 ### Requirement: Supported watches
-`Horizon` SHALL support the round AMOLED watches in the product list of its manifest. Each watch in the list SHALL have the native watch face editor. The list SHALL contain the 23 device IDs that the scenarios name.
+`Horizon` SHALL support the round AMOLED watches in the product list of its manifest. Each watch in the list SHALL have the native watch face editor. The list SHALL contain the 22 device IDs that the scenarios name.
 
 #### Scenario: Display of 454 x 454 pixels, fēnix and MARQ
 - **WHEN** the owner reads the product list
@@ -27,7 +27,7 @@ Defines the watches that `Horizon` supports, and what the user sees on each disp
 
 #### Scenario: Display of 390 x 390 pixels
 - **WHEN** the owner reads the product list
-- **THEN** the list contains `fr57042mm`, `fr170`, `fr170m`, `fr70`, `venu441mm`, and `vivoactive6`
+- **THEN** the list contains `fr57042mm`, `fr170`, `fr170m`, `venu441mm`, and `vivoactive6`
 
 #### Scenario: Watch that is not in the list
 - **WHEN** a user opens the store page for a watch that is not in the list
@@ -66,6 +66,10 @@ The editor SHALL offer only font styles that look different from each other on t
 - **WHEN** the user opens the editor on a Forerunner 970
 - **THEN** the editor offers Roboto Condensed as the default, Roboto, and Pridi, and does not offer Bionic
 
+#### Scenario: Watch with a default font that has no letters
+- **WHEN** the user opens the editor on an Approach S72
+- **THEN** the editor offers Roboto Condensed as the default, Roboto, and Pridi, and does not offer Bionic
+
 #### Scenario: Watch with a different name for the font
 - **WHEN** the user selects Pridi on an Approach S72
 - **THEN** the face shows the time and the values in the Pridi font of that watch
@@ -75,7 +79,7 @@ The editor SHALL offer only font styles that look different from each other on t
 - **THEN** the digits have the same height and the same center line as with the first font of the style
 
 #### Scenario: First start without the default font
-- **WHEN** the user starts the face for the first time on a watch without Bionic Bold and made no selection
+- **WHEN** the user starts the face for the first time on a watch that does not offer Bionic and made no selection
 - **THEN** the face shows the time and the values in Roboto Condensed Bold
 
 ### Requirement: Always-on display on each watch

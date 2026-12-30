@@ -16,33 +16,33 @@ Run one build at a time. Parallel builds of the library can fail. The seven test
 
 ## 2. Layout that scales
 
-- [ ] 2.1 Save simulator pictures of `Horizon` 1.1.0 on `fenix8pro47mm` for each style, each theme, and the always-on display. Make sure that the pictures use fixed example values, so that a later comparison is possible
-- [ ] 2.2 Add the `Layout` module. Make sure that unit tests cover the widths 390, 416, 454, and 466, and that each design value stays the same at 454
-- [ ] 2.3 Use `Layout` for all positions and sizes in `HorizonView` and `ValueDrawable`, and for the row mask. Make sure that the pictures on `fenix8pro47mm` are identical to the pictures of task 2.1
-- [ ] 2.4 Set the icon sizes as a percentage of the display. Make sure that a unit test finds the sizes 30, 32, 33, and 36 at 454 pixels, and smaller icons at 390 pixels
-- [ ] 2.5 Add the launcher icons with 60 and 54 pixels. Make sure that a build for a 416 and a 390 model shows no launcher icon warning
+- [x] 2.1 Record the drawing commands of `Horizon` 1.1.0 on `fenix8pro47mm` for each style, each theme, and the always-on display. Make sure that the recording uses fixed example values, so that a later comparison is possible
+- [x] 2.2 Add the `Layout` module. Make sure that unit tests cover the widths 390, 416, 454, and 466, and that each design value stays the same at 454
+- [x] 2.3 Use `Layout` for all positions and sizes in `HorizonView` and `ValueDrawable`, and for the row mask. Make sure that the drawing commands on `fenix8pro47mm` are identical to the recording of task 2.1
+- [x] 2.4 Set the icon sizes as a percentage of the display. Make sure that a unit test finds the sizes 30, 32, 33, and 36 at 454 pixels, and smaller icons at 390 pixels
+- [x] 2.5 Add the launcher icons with 60 and 54 pixels. Make sure that a build for a 416 and a 390 model shows no launcher icon warning
 
 ## 3. Fonts
 
-- [ ] 3.1 Measure the ratio between the digit height and the line height for `RobotoRegular` and `PridiRegularGarmin`. Make sure that the measured digit height is within one pixel of the requested height
-- [ ] 3.2 Give each style a list of fonts with their ratios, and use the first font that the watch has. Make sure that a unit test finds a system vector font for each style on the seven test models
-- [ ] 3.3 Add the shared style list for the six Forerunner models. Make sure that the simulator editor for `fr970` offers three styles, with Roboto Condensed as the default
-- [ ] 3.4 Add a comparison of the two configuration files to `make build-all`. Make sure that a different data type in one file stops the command
+- [x] 3.1 Measure the ratio between the digit height and the line height for `RobotoRegular` and `PridiRegularGarmin`. Make sure that the measured digit height is within one pixel of the requested height
+- [x] 3.2 Give each style a list of fonts with their ratios, and use the first font that the watch has. Make sure that a unit test finds a system vector font for each style on the seven test models
+- [ ] 3.3 Add the shared style list for the five Forerunner models and the two Approach S72 models. Make sure that the simulator editor for `fr970` offers three styles, with Roboto Condensed as the default
+- [x] 3.4 Add a comparison of the two configuration files to `make build-all`. Make sure that a different data type in one file stops the command
 
 ## 4. Release 1.2.0: other display sizes and fonts
 
-- [ ] 4.1 Add the fifteen models of release 1.2.0 to the manifests of `Horizon` and `FaceKit`. Make sure that `make build-all FACE=Horizon` reports 23 models and no warnings
-- [ ] 4.2 Run `make test FACE=Horizon` for the seven test models. Make sure that each run shows `PASSED (`
-- [ ] 4.3 Examine the widest time and the widest values in each style on the seven test models. Make sure that no text touches another element and that no gap is visible at the arcs
-- [ ] 4.4 Select each of the ten data types on the seven test models. Make sure that an unavailable data type shows `--` and that the face continues to operate
+- [x] 4.1 Add the fourteen models of release 1.2.0 to the manifests of `Horizon` and `FaceKit`. Make sure that `make build-all FACE=Horizon` reports 22 models and no warnings
+- [x] 4.2 Run the unit tests of `Horizon` on each of the 22 models. Make sure that each run shows `PASSED (`
+- [x] 4.3 Examine the widest time and the widest values in each style on the seven test models. Make sure that no text touches another element and that no gap is visible at the arcs
+- [x] 4.4 Select each of the ten data types on the seven test models. Make sure that an unavailable data type shows `--` and that the face continues to operate
 - [ ] 4.5 Owner action: compare the simulator pictures of the four display sizes with the reference picture. Make sure that the owner accepts the text size at 390 pixels
 - [ ] 4.6 Run the 24-hour burn-in simulation for one model of each display size. Make sure that it reports no burn-in and a luminance of less than 10%
-- [ ] 4.7 Measure the peak memory and the drawing time on `fr70` and `fenix9pro51mm`. Make sure that the peak memory is 98,304 bytes or less, and add the values to `docs/battery.md`
-- [ ] 4.8 Update `README.md`, `CLAUDE.md`, the store text, and the purpose in `openspec/specs/face-workspace/spec.md` for the 23 models. Make sure that no text says that the face supports one watch only
+- [x] 4.7 Measure the peak memory and the drawing time on `fr170` and `fenix9pro51mm`. Make sure that the peak memory is 98,304 bytes or less, and add the values to `docs/battery.md`
+- [x] 4.8 Update `README.md`, `CLAUDE.md`, the store text, and the purpose in `openspec/specs/face-workspace/spec.md` for the 22 models. Make sure that no text says that the face supports one watch only
 
 ## 5. Integration checks
 
-- [ ] 5.1 Run `make doctor`, `make build-all`, and `make store` for `Horizon`, and `make test` for `Starter`. Make sure that each command exits with code 0
+- [x] 5.1 Run `make doctor`, `make build-all`, and `make store` for `Horizon`, and `make test` for `Starter`. Make sure that each command exits with code 0
 - [ ] 5.2 Owner action: install version 1.2.0 on the fēnix 8 Pro. Make sure that the face looks the same as version 1.1.0 and that the saved configuration is still there
 - [ ] 5.3 Owner action: upload version 1.2.0. Make sure that the store page lists all supported watches, and add the version to `docs/store.md`
 

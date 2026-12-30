@@ -19,6 +19,10 @@ If two faces have the same application ID, the watch cannot install them togethe
 
 The watch must have the native watch face editor. Garmin lists these watches in the documentation of `WatchFaceConfig`.
 
+A successful build does not prove that the face operates on the watch. Some watches do not have each drawing command, and the compiler does not report this. Thus, write a test that draws the complete face, such as `faceDrawsWithoutAnError` in `faces/Horizon/tests/HorizonViewTest.mc`.
+
+If the watch has a different display size, it can also need a different launcher icon. The directory `faces/Horizon/resources-round-390x390` is an example.
+
 ## Change the design
 
 - `source/StarterView.mc` contains the drawing code, the positions, and the font names.

@@ -1,7 +1,7 @@
 # face-workspace Specification
 
 ## Purpose
-Gives the owner one repeatable way to build, test, and package watch faces for the fēnix 8 Pro 47 mm from the command line.
+Gives the owner one repeatable way to build, test, and package watch faces for round Garmin AMOLED watches from the command line.
 
 ## Requirements
 

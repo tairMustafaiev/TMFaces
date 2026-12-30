@@ -10,22 +10,19 @@ class TextFont {
 
     //! @param digitHeight The height of a digit in pixels
     function initialize(style as Style, digitHeight as Numeric, fallback as Graphics.FontDefinition) {
-        font = FaceKit.FaceFonts.load(style.face, (digitHeight / style.digitPart).toNumber(), fallback);
+        var loaded = fallback as Graphics.FontType;
+        // The parts are different, so the face must know which of the fonts it uses
+        for (var i = 0; i < style.faces.size(); i++) {
+            loaded = FaceKit.FaceFonts.load(style.faces[i], (digitHeight / style.digitParts[i]).toNumber(), fallback);
+            if (loaded instanceof Graphics.VectorFont) {
+                break;
+            }
+        }
+        font = loaded;
         _shift = (digitHeight / 2).toNumber() - Graphics.getFontAscent(font);
     }
 
     function draw(dc as Dc, x as Number, centerY as Number, text as String, justification as Graphics.TextJustification) as Void {
         dc.drawText(x, centerY + _shift, font, text, justification);
-    }
-}
-
-//! A system font and the part of its line height that a digit fills
-class Style {
-    var face as String;
-    var digitPart as Float;
-
-    function initialize(face as String, digitPart as Float) {
-        self.face = face;
-        self.digitPart = digitPart;
     }
 }

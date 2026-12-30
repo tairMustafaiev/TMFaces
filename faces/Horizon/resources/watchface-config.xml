@@ -1,6 +1,6 @@
 <resources xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd">
     <watchface-config>
-        <!-- A style ID is an index in the list of styles in HorizonView. -->
+        <!-- A style ID is an ID in the Styles module. The file in resources-no-bionic has the same data types and colors. -->
         <styles>
             <style id="0" label="@Strings.StyleBionic" default="true"/>
             <style id="1" label="@Strings.StyleCondensed"/>

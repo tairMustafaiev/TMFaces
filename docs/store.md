@@ -56,7 +56,7 @@ Title: `Digital Horizon`
 Description:
 
 ```text
-A clean digital watch face for round AMOLED watches with 454 x 454 pixels: fēnix 8 AMOLED 47 mm and 51 mm, fēnix 8 Pro, fēnix 9 47 mm and 51 mm, fēnix 9 Pro 47 mm, D2 Mach 2, D2 Mach 2 Pro, MARQ (Gen 3), and Venu 4 45 mm.
+A clean digital watch face for round AMOLED watches: fēnix 8 AMOLED, fēnix 8 Pro, fēnix E, fēnix 9, fēnix 9 Pro, D2 Mach 2, D2 Mach 2 Pro, MARQ (Gen 3), Forerunner 170, 570, and 970, Approach S72, Venu 4, and vívoactive 6.
 
 The upper arc shows the position of the sun between sunrise and sunset. Its colors follow the day, from coral to gold and back to orange. The lower arc shows your progress to the step goal. The line under the time shows the battery level. At 30% the time section becomes orange, and at 15% it becomes red.
 
@@ -64,7 +64,7 @@ Always visible: time, weekday and date, steps, temperature and weather, next sun
 
 Four fields that you select: heart rate, Body Battery, calories, intensity minutes, floors, stress, recovery time, respiration rate, pulse ox, notifications.
 
-Four color themes, four font styles, and a free color for the data. Change them in the watch face editor on the watch.
+Four color themes, four font styles (three on Forerunner and Approach), and a free color for the data. Change them in the watch face editor on the watch.
 
 The face uses the fonts of the watch and has a dark always-on display.
 
