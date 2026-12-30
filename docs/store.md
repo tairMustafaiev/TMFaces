@@ -46,6 +46,7 @@ A beta app needs its own app ID. Before you build a beta package, put a differen
 | Face | Version | Upload date | Store page |
 | --- | --- | --- | --- |
 | Digital Horizon | 1.0.0 | December 29, 2026 | [Store page](https://apps.garmin.com/apps/37a20212-0921-4df2-a0f1-e04d696ebdd9) |
+| Digital Horizon | 1.2.0 | December 30, 2026 | [Store page](https://apps.garmin.com/apps/37a20212-0921-4df2-a0f1-e04d696ebdd9) |
 
 To publish an update, open the store page, select `Upload New Version`, and use a higher version number. Sign the package with the same developer key.
 

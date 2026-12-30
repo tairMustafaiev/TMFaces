@@ -71,4 +71,17 @@ These values are from December 29, 2026, with SDK 9.3.1 and the code for version
 
 With this method, the code without the scale needed 164 to 173 ms for a new background image on `fenix8pro47mm`. Thus, the scale does not make the face slower. It uses 1.1 kB more memory.
 
-The last two rows are a calculation for two consecutive minutes with the time 20:08 and the Garmin font file. No pixel stayed lit for both minutes.
+The Active Memory window of the simulator showed a peak memory of 39.5 kB of 123.8 kB on `fr170`. It also showed 0 new resources in the last `onUpdate()`. The date of this measurement is December 30, 2026.
+
+The last two rows of the table are a calculation for two consecutive minutes with the time 20:08 and the Garmin font file. No pixel stayed lit for both minutes.
+
+The 24-hour burn-in simulation in the Screen Heat Map window found no burn-in on any display size. The limit for the peak luminance is 10%.
+
+| Display | Device ID | Peak luminance | Date |
+| --- | --- | --- | --- |
+| 390 pixels | `fr170` | 1.72% | December 30, 2026 |
+| 416 pixels | `fenix843mm` | 1.75% | December 30, 2026 |
+| 454 pixels | `fenix8pro47mm` | 1.73% | December 29, 2026 |
+| 466 pixels | `fenix9pro51mm` | 1.74% | December 30, 2026 |
+
+The value for 454 pixels is from version 1.0.0. The always-on display of version 1.2.0 uses the same drawing commands on that model.

@@ -12,7 +12,7 @@ Run one build at a time. Parallel builds of the library can fail. The seven test
 - [x] 1.6 Run `make test FACE=Horizon` for each of the eight models. Make sure that each run shows `PASSED (`
 - [ ] 1.7 Examine the four styles, a second theme, the always-on display, and the editor on `venu445mm`. On the other six new models, examine the default style, one edit, and the always-on display. Make sure that the measured fonts, sizes, and positions are identical on all eight models
 - [x] 1.8 Add the supported watches to `README.md` and to the store text in `docs/store.md`, and name the watch with the hardware test. Make sure that the list agrees with the manifest
-- [ ] 1.9 Owner action: upload version 1.1.0 after Garmin completes the review of 1.0.0. Make sure that the store page lists the new watches, and add the version to `docs/store.md`
+- [x] 1.9 Owner decision: do not upload version 1.1.0, because version 1.2.0 contains all of its models. Make sure that `README.md` names 1.2.0 as the first version for these models
 
 ## 2. Layout that scales
 
@@ -26,7 +26,7 @@ Run one build at a time. Parallel builds of the library can fail. The seven test
 
 - [x] 3.1 Measure the ratio between the digit height and the line height for `RobotoRegular` and `PridiRegularGarmin`. Make sure that the measured digit height is within one pixel of the requested height
 - [x] 3.2 Give each style a list of fonts with their ratios, and use the first font that the watch has. Make sure that a unit test finds a system vector font for each style on the seven test models
-- [ ] 3.3 Add the shared style list for the five Forerunner models and the two Approach S72 models. Make sure that the simulator editor for `fr970` offers three styles, with Roboto Condensed as the default
+- [x] 3.3 Add the shared style list for the five Forerunner models and the two Approach S72 models. Make sure that the simulator editor for `fr970` offers three styles, with Roboto Condensed as the default
 - [x] 3.4 Add a comparison of the two configuration files to `make build-all`. Make sure that a different data type in one file stops the command
 
 ## 4. Release 1.2.0: other display sizes and fonts
@@ -35,8 +35,8 @@ Run one build at a time. Parallel builds of the library can fail. The seven test
 - [x] 4.2 Run the unit tests of `Horizon` on each of the 22 models. Make sure that each run shows `PASSED (`
 - [x] 4.3 Examine the widest time and the widest values in each style on the seven test models. Make sure that no text touches another element and that no gap is visible at the arcs
 - [x] 4.4 Select each of the ten data types on the seven test models. Make sure that an unavailable data type shows `--` and that the face continues to operate
-- [ ] 4.5 Owner action: compare the simulator pictures of the four display sizes with the reference picture. Make sure that the owner accepts the text size at 390 pixels
-- [ ] 4.6 Run the 24-hour burn-in simulation for one model of each display size. Make sure that it reports no burn-in and a luminance of less than 10%
+- [x] 4.5 Owner action: compare the simulator pictures of the four display sizes with the reference picture. Make sure that the owner accepts the text size at 390 pixels
+- [x] 4.6 Run the 24-hour burn-in simulation for one model of each display size. Make sure that it reports no burn-in and a luminance of less than 10%
 - [x] 4.7 Measure the peak memory and the drawing time on `fr170` and `fenix9pro51mm`. Make sure that the peak memory is 98,304 bytes or less, and add the values to `docs/battery.md`
 - [x] 4.8 Update `README.md`, `CLAUDE.md`, the store text, and the purpose in `openspec/specs/face-workspace/spec.md` for the 22 models. Make sure that no text says that the face supports one watch only
 

@@ -7,7 +7,7 @@ A free watch face for round Garmin AMOLED watches, such as the fēnix 8 and the 
 
 <p align="center"><img src="faces/Horizon/store/store_hero.png" alt="Digital Horizon in the blue, graphite, and mint themes" width="900"></p>
 
-> Garmin is reviewing version 1.0.0 now. The store link works for everyone after the approval.
+> Version 1.0.0 is in the store. Garmin is reviewing version 1.2.0 now. The watches of version 1.2.0 can install the face after the approval.
 
 ## Look up, see your day
 
@@ -59,11 +59,11 @@ These values are always visible: time, date, steps, weather, the next sunrise or
 | Watch | Since version |
 | --- | --- |
 | fēnix 8 Pro 47 mm, 51 mm, and MicroLED, quatix 8 Pro | 1.0.0 |
-| fēnix 8 AMOLED 47 mm and 51 mm, tactix 8 AMOLED, quatix 8 | 1.1.0 |
-| fēnix 9 47 mm and 51 mm, fēnix 9 Pro 47 mm | 1.1.0 |
-| D2 Mach 2, D2 Mach 2 Pro | 1.1.0 |
-| MARQ (Gen 3) | 1.1.0 |
-| Venu 4 45 mm, D2 Air X15 | 1.1.0 |
+| fēnix 8 AMOLED 47 mm and 51 mm, tactix 8 AMOLED, quatix 8 | 1.2.0 |
+| fēnix 9 47 mm and 51 mm, fēnix 9 Pro 47 mm | 1.2.0 |
+| D2 Mach 2, D2 Mach 2 Pro | 1.2.0 |
+| MARQ (Gen 3) | 1.2.0 |
+| Venu 4 45 mm, D2 Air X15 | 1.2.0 |
 | fēnix 8 43 mm, fēnix E | 1.2.0 |
 | fēnix 9 43 mm, fēnix 9 Pro 43 mm and 51 mm | 1.2.0 |
 | Forerunner 970, Forerunner 570 42 mm and 47 mm | 1.2.0 |

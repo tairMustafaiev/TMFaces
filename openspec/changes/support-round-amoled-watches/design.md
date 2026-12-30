@@ -132,7 +132,8 @@ The store text and the README name the supported watches. The README also says w
 ## Migration Plan
 
 1. Wait until Garmin completes the review of version 1.0.0.
-2. Upload 1.1.0 as a new version of the same app, with the same application ID and key.
-3. Upload 1.2.0 after the tests of the scaled layout.
+2. Upload 1.2.0 as a new version of the same app, with the same application ID and key.
+
+The owner did not upload 1.1.0. The simulator tests of 1.2.0 were complete before the review of 1.0.0 ended, and 1.2.0 contains all models of 1.1.0.
 
 Users keep their configuration, because the application ID and the style IDs do not change. To go back, upload a new version without the models that have a problem.
