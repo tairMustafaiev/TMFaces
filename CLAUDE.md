@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Garmin watch faces in Monkey C for one device, the fēnix 8 Pro 47 mm AMOLED (`fenix8pro47mm`, 454 x 454 round, SDK 9.3.1). Battery life has priority over all other goals. `faces/Horizon` is in the Connect IQ Store with the name "Digital Horizon".
+Garmin watch faces in Monkey C for round AMOLED watches with 454 x 454 pixels and the native watch face editor (SDK 9.3.1). The main device is the fēnix 8 Pro 47 mm (`fenix8pro47mm`), and it is the only one with a test on real hardware. `Horizon` supports eight device IDs, and `Starter` supports only the main device. Battery life has priority over all other goals. `faces/Horizon` is in the Connect IQ Store with the name "Digital Horizon".
 
 ## Commands
 
@@ -15,14 +15,18 @@ make run FACE=Horizon     # show in the simulator, stays in the foreground
 make test FACE=Horizon    # tests of the face and of FaceKit, in the simulator
 make device FACE=Horizon  # release .prg for a USB copy to the watch
 make store FACE=Horizon   # .iq package for the Connect IQ Store
+make build-all FACE=Horizon                # each device in the manifest, one after the other
+make test FACE=Horizon DEVICE=venu445mm    # DEVICE also works with build, run, and device
 ```
+
+The manifest of the face contains the permitted device IDs. Each ID must also be in `barrels/FaceKit/manifest.xml`. The build files have the name `<face>-<device>`.
 
 To run one test, build with `make test` first, and then start the test by its function name. Tests of the library need the prefix `FaceKit.`:
 
 ```sh
 SDK="$(cat ~/Library/Application\ Support/Garmin/ConnectIQ/current-sdk.cfg)"
-"$SDK/bin/monkeydo" build/test/Horizon.prg fenix8pro47mm -t weatherConditionsHaveAnIcon
-"$SDK/bin/monkeydo" build/test/Horizon.prg fenix8pro47mm -t FaceKit.fieldTypeTable
+"$SDK/bin/monkeydo" build/test/Horizon-fenix8pro47mm.prg fenix8pro47mm -t weatherConditionsHaveAnIcon
+"$SDK/bin/monkeydo" build/test/Horizon-fenix8pro47mm.prg fenix8pro47mm -t FaceKit.fieldTypeTable
 ```
 
 - There is no separate lint step. The compiler uses the strict type check and shows warnings (`-w`). Keep the build free of warnings.

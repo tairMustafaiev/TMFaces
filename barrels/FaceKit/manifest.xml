@@ -2,7 +2,14 @@
 <iq:manifest version="3" xmlns:iq="http://www.garmin.com/xml/connectiq">
     <iq:barrel id="2c5ad32f-4e55-4fc2-81ce-37b16b9a3cc0" module="FaceKit" version="0.1.0" minApiLevel="5.1.0">
         <iq:products>
+            <iq:product id="d2mach2"/>
+            <iq:product id="d2mach2pro"/>
+            <iq:product id="fenix847mm"/>
             <iq:product id="fenix8pro47mm"/>
+            <iq:product id="fenix947mm"/>
+            <iq:product id="fenix9pro47mm"/>
+            <iq:product id="marq3"/>
+            <iq:product id="venu445mm"/>
         </iq:products>
         <iq:permissions>
             <iq:uses-permission id="ComplicationSubscriber"/>

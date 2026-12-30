@@ -8,13 +8,13 @@ Install OpenMTP: `brew install --cask openmtp`.
 
 ## Copy the face
 
-1. Build the release file: `make device FACE=Starter`.
+1. Build the release file: `make device FACE=Starter`. If your watch is not a fēnix 8 Pro, add its device ID, for example `make device FACE=Horizon DEVICE=venu445mm`.
 2. Close Garmin Express, also in the menu bar. It can block the connection to the watch.
 3. Connect the watch to the Mac with the USB cable.
 4. Start OpenMTP: `open -a OpenMTP`.
 5. On the Mac side of the window, open the `build/device` directory of this project.
 6. On the watch side, open `GARMIN`, then `APPS`.
-7. Drag `Starter.prg` to the watch side.
+7. Drag `Starter-fenix8pro47mm.prg` to the watch side.
 8. When the copy is complete, close OpenMTP and disconnect the watch.
 9. On the watch, open the watch face list and select `Starter`.
 

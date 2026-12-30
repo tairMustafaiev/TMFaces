@@ -1,7 +1,7 @@
 <h1 align="center">Digital Horizon</h1>
 
 <p align="center"><b>Your whole day on one horizon.</b><br>
-A free watch face for the Garmin fēnix 8 Pro 47 mm AMOLED.</p>
+A free watch face for round Garmin AMOLED watches, such as the fēnix 8 and the fēnix 9.</p>
 
 <p align="center"><a href="https://apps.garmin.com/apps/37a20212-0921-4df2-a0f1-e04d696ebdd9"><b>Get it in the Connect IQ Store</b></a></p>
 
@@ -54,7 +54,18 @@ These values are always visible: time, date, steps, weather, the next sunrise or
 3. Install the face, and select it on your watch.
 4. To change colors, fonts, and fields, open the watch face editor on the watch.
 
-The face supports only the fēnix 8 Pro 47 mm at this time. If you want it on a different watch, or if you have an idea, [open an issue](https://github.com/tairMustafaiev/TMFaces/issues).
+## Supported watches
+
+| Watch | Since version |
+| --- | --- |
+| fēnix 8 Pro 47 mm, 51 mm, and MicroLED, quatix 8 Pro | 1.0.0 |
+| fēnix 8 AMOLED 47 mm and 51 mm, tactix 8 AMOLED, quatix 8 | 1.1.0 |
+| fēnix 9 47 mm and 51 mm, fēnix 9 Pro 47 mm | 1.1.0 |
+| D2 Mach 2, D2 Mach 2 Pro | 1.1.0 |
+| MARQ (Gen 3) | 1.1.0 |
+| Venu 4 45 mm, D2 Air X15 | 1.1.0 |
+
+The face was tested on a real fēnix 8 Pro 47 mm. The other watches were tested only in the Garmin simulator. If the face looks wrong on your watch, or if you want a different watch, [open an issue](https://github.com/tairMustafaiev/TMFaces/issues).
 
 The pictures show example values. This face is not made or supported by Garmin. The values are for information only and are not medical advice.
 
@@ -73,7 +84,11 @@ make run FACE=Starter     # show the face in the simulator
 make test FACE=Starter    # run the unit tests in the simulator
 make device FACE=Starter  # build the release file for the watch
 make store FACE=Starter   # build the package for the Connect IQ Store
+make build-all FACE=Horizon                # build the face for each of its watch models
+make build FACE=Horizon DEVICE=venu445mm   # select one watch model
 ```
+
+`DEVICE` also works with `run`, `test`, and `device`. The default is `fenix8pro47mm`. To see the watch models of a face, run `make help FACE=Horizon`.
 
 To copy the release file to the watch, follow [docs/install.md](docs/install.md). To add a face, follow [docs/new-face.md](docs/new-face.md). To publish a face, follow [docs/store.md](docs/store.md).
 

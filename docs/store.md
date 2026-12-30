@@ -6,7 +6,7 @@ Garmin examines each app before it appears in the store. The [publishing guide](
 
 1. Make a backup of `~/.garmin/developer_key.der` in a safe place. You sign each update with this key.
 2. Select a name that no other face in the store uses.
-3. Make sure that `make test FACE=Horizon` passes.
+3. Make sure that `make build-all FACE=Horizon` shows `OK` for each watch model, and that `make test FACE=Horizon` passes.
 4. Read the [review guidelines](https://developer.garmin.com/connect-iq/app-review-guidelines/).
 
 ## Build the package
@@ -56,7 +56,7 @@ Title: `Digital Horizon`
 Description:
 
 ```text
-A clean digital watch face for the fēnix 8 Pro 47 mm AMOLED.
+A clean digital watch face for round AMOLED watches with 454 x 454 pixels: fēnix 8 AMOLED 47 mm and 51 mm, fēnix 8 Pro, fēnix 9 47 mm and 51 mm, fēnix 9 Pro 47 mm, D2 Mach 2, D2 Mach 2 Pro, MARQ (Gen 3), and Venu 4 45 mm.
 
 The upper arc shows the position of the sun between sunrise and sunset. Its colors follow the day, from coral to gold and back to orange. The lower arc shows your progress to the step goal. The line under the time shows the battery level. At 30% the time section becomes orange, and at 15% it becomes red.
 
