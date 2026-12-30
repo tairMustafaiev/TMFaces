@@ -43,7 +43,7 @@ These values are always visible: time, date, steps, weather, the next sunrise or
 
 - The background is black, because black pixels use no power.
 - The always-on display shows only the time and the date in a thin, dim style.
-- The face uses the fonts of the watch and the drawing functions of Garmin. The download is only 43 KB.
+- The face uses the fonts of the watch and the drawing functions of Garmin. The download is less than 50 KB.
 - The face does not use the internet, and it does not store or send your data.
 - It is free, and it has no ads.
 
